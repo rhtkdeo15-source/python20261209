@@ -34,9 +34,19 @@ print("큰 값 : ", max)
 #     i += 1
 
 # 종료 명령을 받을 때까지 반복합니다.
-while True:
-    command = input("명령: ")
-    if command == "종료":
-        break
-    print("입력한 명령:", command)
-print("프로그램 종료")
+# while True:
+#     command = input("명령: ")
+#     if command == "종료":
+#         break
+#     print("입력한 명령:", command)
+# print("프로그램 종료")
+
+# 번호를 1부터 시작하도록 지정합니다.
+for index, name in enumerate(["사과", "바나나", "포도"], start=1):
+    print(index, name)
+
+num = int(input("숫자 입력 : " ))
+result = 1
+for i in range(num, 0, -1) :
+    result *= i
+print(result)
