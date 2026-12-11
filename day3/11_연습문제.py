@@ -11,47 +11,54 @@ emails = [
 ]
 
 valid_emails = set()
-invalid_count = 0
-duplicate_count = 0
-domain_count = {}
 
-for email in emails:
+invalid_count = 0 # 유효x
+duplicate_count = 0 # 중복
+
+domain_count = {} # 도메인별 개수
+
+for email in emails :
     email = email.strip().lower()
-    if email.count("@") != 1:
+
+    if email.count("@") != 1 :
         invalid_count += 1
         continue
+
     user_id, domain = email.split("@")
-    if user_id == "" or domain == "":
+
+    if user_id == "" or domain == "" :
         invalid_count += 1
         continue
-    if "." not in domain:
+
+    if "." not in domain :
         invalid_count += 1
-        continue
-    if email in valid_emails:
+        continue 
+
+
+    if email in valid_emails :
         duplicate_count += 1
         continue
+
     valid_emails.add(email)
-valid_emails = sorted(valid_emails)
-
-print("===== 유효한 이메일 목록 =====")
-for i, email in enumerate(valid_emails, start=1):
-    print(f"{i}. {email}")
-
-    domain = email.split("@")[1]
-
-    if domain in domain_count:
+    if domain in domain_count :
         domain_count[domain] += 1
-    else:
+    else :
         domain_count[domain] = 1
 
+print()
+print("===== 유효한 이메일 목록 =====")
+valid_list = sorted(valid_emails)
+for i, email in enumerate(valid_list, 1) : 
+    print(f"{i}. {email}")
 
+print()
 print("===== 이메일 검사 결과 =====")
 print(f"전체 이메일: {len(emails)}개")
 print(f"잘못된 이메일: {invalid_count}개")
 print(f"제거된 중복 이메일: {duplicate_count}개")
 print(f"최종 유효한 이메일: {len(valid_emails)}개")
 
-
+print()
 print("===== 도메인별 회원 수 =====")
-for domain in sorted(domain_count):
-    print(f"{domain}: {domain_count[domain]}명")
+for domain, count in domain_count.items() :
+    print(f"{domain} : {count}개")
